@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Harvest — Confidential Investment Brief</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@300;400&display=swap');
+
+  :root {
+    --ink: #1a1612;
+    --ink2: #3a3430;
+    --muted: #7a7470;
+    --dim: #b0ada8;
+    --bg: #faf8f4;
+    --surface: #ffffff;
+    --rule: rgba(0,0,0,.1);
+    --gold: #8a6c2f;
+    --gold-light: #f5edd8;
+    --gold-pale: rgba(138,108,47,.07);
+    --red-dark: #7a1f1f;
+    --green-dark: #1f5a3a;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── PAGE WRAPPER ── */
+  .page {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 72px 64px 80px;
+  }
+
+  /* ── MASTHEAD ── */
+  .masthead {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 56px;
+    padding-bottom: 28px;
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .masthead-left {}
+
+  .confidential {
+    font-family: 'DM Mono', monospace;
+    font-size: .62rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--red-dark);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .confidential::before {
+    content: '';
+    display: inline-block;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--red-dark);
+  }
+
+  .project-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--ink);
+    letter-spacing: -.02em;
+  }
+
+  .project-sub {
+    font-family: 'DM Sans', sans-serif;
+    font-size: .9rem;
+    color: var(--muted);
+    margin-top: 10px;
+    font-weight: 300;
+  }
+
+  .masthead-right {
+    text-align: right;
+    padding-top: 4px;
+  }
+
+  .masthead-right .label {
+    font-family: 'DM Mono', monospace;
+    font-size: .6rem;
+    color: var(--dim);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+  }
+
+  .masthead-right .value {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--ink2);
+  }
+
+  .masthead-right .value.gold { color: var(--gold); font-style: italic; }
+
+  /* ── SECTION ── */
+  .section {
+    margin-bottom: 44px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+
+  .section-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: var(--gold-pale);
+    line-height: 1;
+    letter-spacing: -.04em;
+    min-width: 52px;
+    text-align: right;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: -.01em;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 8px;
+    flex: 1;
+  }
+
+  .section-body {
+    padding-left: 66px;
+  }
+
+  p { margin-bottom: 12px; color: var(--ink2); }
+  p:last-child { margin-bottom: 0; }
+
+  /* ── CALLOUT BOX ── */
+  .callout {
+    background: var(--gold-pale);
+    border-left: 3px solid var(--gold);
+    padding: 16px 20px;
+    margin: 16px 0;
+    border-radius: 0 4px 4px 0;
+  }
+
+  .callout p { color: var(--ink); margin-bottom: 6px; }
+  .callout p:last-child { margin-bottom: 0; }
+  .callout strong { color: var(--gold); }
+
+  /* ── THREE COLUMN ── */
+  .three-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    margin: 16px 0;
+  }
+
+  .col-card {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--gold);
+    border-radius: 4px;
+    padding: 16px;
+  }
+
+  .col-card .col-label {
+    font-family: 'DM Mono', monospace;
+    font-size: .6rem;
+    color: var(--dim);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .col-card .col-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+
+  .col-card .col-detail {
+    font-size: .78rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .col-card .col-stat {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--gold);
+    font-style: italic;
+    margin-top: 10px;
+  }
+
+  /* ── TWO COLUMN ── */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 16px 0;
+  }
+
+  /* ── STAT ROW ── */
+  .stat-row {
+    display: flex;
+    gap: 24px;
+    margin: 16px 0;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    flex: 1;
+    min-width: 120px;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 14px 16px;
+    text-align: center;
+  }
+
+  .stat .stat-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--gold);
+    font-style: italic;
+    line-height: 1;
+  }
+
+  .stat .stat-lbl {
+    font-family: 'DM Mono', monospace;
+    font-size: .6rem;
+    color: var(--dim);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  /* ── STEP LIST ── */
+  .steps {
+    list-style: none;
+    margin: 12px 0;
+  }
+
+  .steps li {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 14px;
+    align-items: flex-start;
+  }
+
+  .step-num {
+    font-family: 'DM Mono', monospace;
+    font-size: .7rem;
+    color: var(--gold);
+    background: var(--gold-pale);
+    border: 1px solid rgba(138,108,47,.2);
+    border-radius: 50%;
+    width: 24px; height: 24px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+    font-weight: 500;
+  }
+
+  .step-text {
+    font-size: .88rem;
+    color: var(--ink2);
+    line-height: 1.55;
+  }
+
+  .step-text strong { color: var(--ink); }
+
+  /* ── RULE ── */
+  hr {
+    border: none;
+    border-top: 1px solid var(--rule);
+    margin: 44px 0;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    border-top: 2px solid var(--ink);
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-left {
+    font-family: 'Playfair Display', serif;
+    font-size: .9rem;
+    color: var(--ink2);
+    font-style: italic;
+  }
+
+  .footer-right {
+    font-family: 'DM Mono', monospace;
+    font-size: .6rem;
+    color: var(--dim);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    text-align: right;
+  }
+
+  /* ── PULL QUOTE ── */
+  .pull-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-style: italic;
+    color: var(--gold);
+    border-left: 3px solid var(--gold);
+    padding: 8px 20px;
+    margin: 20px 0;
+    line-height: 1.4;
+  }
+
+  /* ── TAG ── */
+  .tag {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: .58rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 2px;
+    margin-right: 4px;
+  }
+  .tag.green { background: rgba(31,90,58,.08); color: var(--green-dark); border: 1px solid rgba(31,90,58,.18); }
+  .tag.gold  { background: var(--gold-pale); color: var(--gold); border: 1px solid rgba(138,108,47,.2); }
+  .tag.red   { background: rgba(122,31,31,.06); color: var(--red-dark); border: 1px solid rgba(122,31,31,.15); }
+
+  @media print {
+    body { background: white; }
+    .page { padding: 36px 48px; }
+  }
+</style>
+</head>
+<body>
+<div id="brief-content"><div class="page">
+
+  <!-- MASTHEAD -->
+  <div class="masthead">
+    <div class="masthead-left">
+      <div class="confidential">Confidential — For Discussion Only</div>
+      <div class="project-name">Project Harvest</div>
+      <div class="project-sub">A Meal Delivery Acquisition Platform &amp; Capital Formation Strategy</div>
+    </div>
+    <div class="masthead-right">
+      <div class="label">Presented by</div>
+      <div class="value gold">Zalmi Duchman</div>
+      <div class="value" style="font-size:.85rem;margin-top:4px;">CEO, Home Bistro, Inc.</div>
+      <div class="label" style="margin-top:12px;">Date</div>
+      <div class="value" id="brief-date" style="font-size:.85rem;"></div>
+    </div>
+  </div>
+
+  <!-- SECTION 1: EXECUTIVE SUMMARY -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">01</div>
+      <div class="section-title">Executive Summary</div>
+    </div>
+    <div class="section-body">
+      <p>Project Harvest is a purpose-built meal delivery acquisition platform — a new entity being formed specifically to acquire, consolidate, and scale best-in-class meal delivery companies into a single, nationally dominant operation with a clear path to public markets.</p>
+      <p>The founding team has identified two strong initial acquisition targets: a South Florida-based operator with a loyal regional customer base and recent M&amp;A momentum, and a nationally-capable, USDA-certified production platform in Texas with infrastructure that few competitors can match. These two companies represent the ideal opening portfolio — but they are not the only candidates. The meal delivery landscape is full of founder-operated businesses ready for consolidation, and the platform is designed to acquire two or more.</p>
+
+      <div class="callout">
+        <p><strong>The core thesis:</strong> Build a scalable acquisition vehicle for the meal delivery industry. Start with two complementary, revenue-generating targets representing ~$50M in combined revenue. Leverage a pre-built investor network through the Home Bistro, Inc. shareholder base and the combined expertise of two seasoned food industry executives to grow, consolidate, and bring the platform to public markets.</p>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat">
+          <div class="stat-val">~$50M</div>
+          <div class="stat-lbl">Initial Combined Revenue</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val">2+</div>
+          <div class="stat-lbl">Acquisition Targets Identified</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val">$1–3M</div>
+          <div class="stat-lbl">Initial Raise Target</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val">420+</div>
+          <div class="stat-lbl">HBIS Holders of Record</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: THE OPPORTUNITY -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">02</div>
+      <div class="section-title">The Opportunity — Two Companies, One Vision</div>
+    </div>
+    <div class="section-body">
+      <p>The meal delivery industry is ripe for consolidation. Hundreds of founder-operated companies with strong brands, loyal customer bases, and proven unit economics exist across the country — but they lack the capital, strategic infrastructure, and public market access to reach their full potential. Project Harvest is designed to be the vehicle that changes that.</p>
+      <p>The founding team has identified two initial acquisition targets that together represent a uniquely powerful combination. While details remain confidential at this stage, the strategic fit is compelling:</p>
+
+      <div class="three-col">
+        <div class="col-card">
+          <div class="col-label">Initial Target — Company A</div>
+          <div class="col-name">Regional South Florida Operator</div>
+          <div class="col-detail">Established South Florida brand · Founded 2013 · Owner-operated · Recently completed its own acquisition, expanding its customer base · Local delivery network + multi-state shipping · Multiple meal plan formats · Strong customer loyalty</div>
+          <div class="col-stat">South Florida Anchor</div>
+        </div>
+        <div class="col-card">
+          <div class="col-label">Initial Target — Company B</div>
+          <div class="col-name">National Production Platform</div>
+          <div class="col-detail">Dallas, TX · USDA-certified facility · ~30,000 sq ft · Cook/chill technology · Nationwide shipping · Fresh, never frozen · HACCP compliant · Institutional-grade production infrastructure</div>
+          <div class="col-stat">National Infrastructure</div>
+        </div>
+        <div class="col-card">
+          <div class="col-label">The Platform</div>
+          <div class="col-name">Project Harvest</div>
+          <div class="col-detail">Bi-coastal production · National scale · Combined customer base · Shared logistics and fulfillment · Additional acquisition targets already being evaluated · Public market ready</div>
+          <div class="col-stat">$50M+ Day One</div>
+        </div>
+      </div>
+
+      <p style="margin-top:8px;">Together, these two companies solve each other's limitations — one brings the established regional brand and customer momentum, the other brings USDA-certified production scale and national distribution infrastructure. Should either deal not materialize, the pipeline of alternative targets in this fragmented industry is deep. The combination creates a company that can compete nationally and command public market valuations in the range of <strong>$50M–$100M</strong> (1–2x revenue, consistent with comparable public food platforms).</p>
+    </div>
+  </div>
+
+  <!-- SECTION 3: WHY ZALMI -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">03</div>
+      <div class="section-title">The Founding Team — A Rare Combination of Expertise</div>
+    </div>
+    <div class="section-body">
+      <p>Project Harvest is led by two executives whose backgrounds are uniquely suited to this opportunity — one a serial food-tech operator who built and scaled a meal delivery business to $30M, the other a 15-year public company CEO who grew a specialty food platform from $6M to $80M in revenue.</p>
+
+      <div class="callout">
+        <p><strong>Combined, this team has built and operated food companies representing nearly $150M in peak annual revenue — and both are actively seeking their next chapter in food-tech consolidation.</strong></p>
+      </div>
+
+      <div class="two-col">
+        <div class="col-card" style="border-top-color:#8a6c2f;">
+          <div class="col-label">Co-Founder & Deal Architect</div>
+          <div class="col-name">Zalmi Duchman</div>
+          <div class="col-detail" style="margin-top:8px;">
+            <p style="margin-bottom:8px;font-size:.82rem;"><strong>Operator.</strong> Founded The Fresh Diet in 2005 with $500, scaled to $30M+ revenue — the largest fresh daily meal delivery company in the U.S. Three-time Inc. 500 honoree. Forbes Top 20 Most Promising Companies. E&Y Entrepreneur of the Year nominee.</p>
+            <p style="margin-bottom:8px;font-size:.82rem;"><strong>Capital markets experience.</strong> As CEO of Home Bistro, Inc., successfully executed a multi-million dollar Reg A+ capital raise, building a network of thousands of individual investors in the food delivery space who remain an active and targetable base for Project Harvest.</p>
+            <p style="font-size:.82rem;"><strong>Network.</strong> Deep relationships across meal delivery operators, celebrity chefs (Cat Cora, Robl&eacute; Ali, Ayesha Curry), food-tech investors, and Forbes readership built over 20+ years.</p>
+          </div>
+        </div>
+        <div class="col-card" style="border-top-color:#2e5a8a;">
+          <div class="col-label">Co-Founder & Operating Partner</div>
+          <div class="col-name">Sam Klepfish</div>
+          <div class="col-detail" style="margin-top:8px;">
+            <p style="margin-bottom:8px;font-size:.82rem;"><strong>Proven food platform builder.</strong> Served as CEO of Innovative Food Holdings (OTC: IVFH) from 2007 to 2023 — growing the company from under $6M to over $80M in annual revenue. Built IVFH into a leading multichannel specialty food platform with 130 employees and B2B + D2C capabilities (igourmet.com, Mouth.com).</p>
+            <p style="margin-bottom:8px;font-size:.82rem;"><strong>Finance & capital markets.</strong> Background in corporate finance at Phillips Nizer (NY law firm), managing partner at ISG Capital (merchant bank), and Managing Director at Technoprises. Deep expertise in capital raises, M&amp;A, corporate finance, and building scalable food platforms from the ground up.</p>
+            <p style="font-size:.82rem;"><strong>Now actively deploying.</strong> After stepping down as IVFH CEO in 2023 (remaining Chairman), Klepfish has been focused on new entrepreneurial and investment projects — actively sourcing off-market food and e-commerce acquisitions backed by private equity and family office capital.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 4: THE HBIS SHAREHOLDER STRATEGY -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">04</div>
+      <div class="section-title">The HBIS Shareholder Strategy — A Built-In Investor Base</div>
+    </div>
+    <div class="section-body">
+      <p>Through a prior Reg A+ capital raise, Home Bistro, Inc. built a broad base of individual investors who already believe in Zalmi Duchman and the meal delivery space. These investors — numbering in the thousands when beneficial holders are included — represent a warm, pre-qualified audience that no cold outreach campaign can replicate.</p>
+
+      <div class="callout">
+        <p><strong>The proposed structure:</strong> Project Harvest offers Home Bistro, Inc. a nominal equity stake in exchange for the right to introduce this opportunity to its investor network. Those investors receive early access — at a discount — before any broader capital raise begins.</p>
+        <p style="margin-top:8px;"><strong>Why this works psychologically:</strong> These investors already have a relationship with Zalmi and believe in the meal delivery category. This isn't a cold pitch — it's a direct line to motivated, informed investors who are ready to hear a compelling next chapter from a founder they already trust.</p>
+      </div>
+
+      <ul class="steps">
+        <li>
+          <div class="step-num">1</div>
+          <div class="step-text"><strong>Finalize acquisition term sheets</strong> with both identified targets — so investors are presented a fully-formed vision, not a concept.</div>
+        </li>
+        <li>
+          <div class="step-num">2</div>
+          <div class="step-text"><strong>Structure the HBIS arrangement</strong> — 1% equity stake in New Co in exchange for shareholder list access. Requires securities counsel to ensure compliance.</div>
+        </li>
+        <li>
+          <div class="step-num">3</div>
+          <div class="step-text"><strong>Launch the private placement</strong> — target $1–3M from the Home Bistro investor network via a SAFE, convertible note, or Reg D offering. Early investors receive a meaningful discount to the anticipated public market valuation.</div>
+        </li>
+        <li>
+          <div class="step-num">4</div>
+          <div class="step-text"><strong>Expand to the broader founding team network</strong> — angel investors, food-tech community, Forbes readership, and industry relationships supplement the initial investor base.</div>
+        </li>
+        <li>
+          <div class="step-num">5</div>
+          <div class="step-text"><strong>Path to public markets</strong> — with $50M in combined revenue and an institutional-grade story, pursue a public listing via reverse merger into an appropriate shell or direct OTC market entry, guided by experienced securities counsel.</div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- SECTION 5: THE PITCH TO HBIS SHAREHOLDERS -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">05</div>
+      <div class="section-title">The Investor Pitch — What HBIS Shareholders Will Hear</div>
+    </div>
+    <div class="section-body">
+      <div class="pull-quote">"The meal delivery vision we had with Home Bistro is now being executed at real scale, with proven operators and $50M in revenue behind it. Here's your chance to get in before it goes public — at a discount — from the same founder you already trusted."</div>
+      <p>The pitch has three distinct advantages over a typical cold investor outreach:</p>
+
+      <div class="two-col">
+        <div class="col-card">
+          <div class="col-label">Advantage 1</div>
+          <div class="col-name">Warm Audience</div>
+          <div class="col-detail">These investors already know Zalmi. They've been through the HBIS journey. The trust infrastructure is already built — no cold outreach required.</div>
+        </div>
+        <div class="col-card">
+          <div class="col-label">Advantage 2</div>
+          <div class="col-name">The Redemption Trade</div>
+          <div class="col-detail">Prior investors in the Home Bistro story now have a first-look opportunity at a $50M revenue company led by the same founder. That's a powerful narrative — not charity, but a genuine upside opportunity.</div>
+        </div>
+        <div class="col-card">
+          <div class="col-label">Advantage 3</div>
+          <div class="col-name">Real Revenue Foundation</div>
+          <div class="col-detail">This is not a startup pitch. $50M in combined revenue at 1–2x public market comps implies a $50–100M valuation — giving early investors a genuine discount opportunity with a defined path to liquidity.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 6: KEY RISKS & CONSIDERATIONS -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">06</div>
+      <div class="section-title">Key Risks &amp; Considerations</div>
+    </div>
+    <div class="section-body">
+      <p>No opportunity is without risk. The following items require careful attention as this deal progresses:</p>
+      <ul class="steps">
+        <li>
+          <div class="step-num">!</div>
+          <div class="step-text"><span class="tag red">Legal</span> <strong>Securities compliance is critical.</strong> The investor solicitation structure and private placement mechanics require careful review by qualified securities counsel before any outreach begins. The offering must be properly structured under applicable exemptions.</div>
+        </li>
+        <li>
+          <div class="step-num">!</div>
+          <div class="step-text"><span class="tag gold">Operational</span> <strong>Operational due diligence is essential.</strong> Both target companies require thorough review of customer service practices, delivery reliability, and operational infrastructure prior to closing. Any gaps will be addressed in the combined entity's 100-day operating plan.</div>
+        </li>
+        <li>
+          <div class="step-num">!</div>
+          <div class="step-text"><span class="tag gold">Structural</span> <strong>Founder alignment.</strong> Target company founders must be fully aligned on deal terms, valuations, and post-acquisition roles before capital is raised. Letters of intent should be signed prior to any investor outreach.</div>
+        </li>
+        <li>
+          <div class="step-num">!</div>
+          <div class="step-text"><span class="tag green">Opportunity</span> <strong>Shell vehicle evaluation.</strong> A securities attorney should evaluate available shell vehicles and public listing pathways to identify the most efficient route to market — potentially saving significant time and cost versus a de novo public process.</div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- SECTION 7: NEXT STEPS -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">07</div>
+      <div class="section-title">Immediate Next Steps</div>
+    </div>
+    <div class="section-body">
+      <ul class="steps">
+        <li><div class="step-num">1</div><div class="step-text"><strong>Engage securities counsel</strong> — Reg D specialist to structure the investor solicitation and private placement properly before any outreach begins.</div></li>
+        <li><div class="step-num">2</div><div class="step-text"><strong>Advance conversations with target company founders</strong> — drive both identified acquisitions toward a signed letter of intent or term sheet.</div></li>
+        <li><div class="step-num">3</div><div class="step-text"><strong>Public vehicle evaluation</strong> — identify and evaluate shell candidates and public listing pathways with securities counsel.</div></li>
+        <li><div class="step-num">4</div><div class="step-text"><strong>Map the full investor network</strong> — identify the complete universe of Home Bistro investors including beneficial holders, to size the addressable base for the private placement.</div></li>
+        <li><div class="step-num">5</div><div class="step-text"><strong>Draft the investor memo</strong> — once acquisition terms are clear, prepare a formal offering memo for the Home Bistro investor network and broader founding team relationships.</div></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-left">Zalmi Duchman · zalmi@homebistro.com · 786-202-0463</div>
+    <div class="footer-right">
+      Project Harvest · Confidential<br>
+      For discussion purposes only · Not an offer to sell securities
+    </div>
+  </div>
+
+</div>
+
+<script>
+  document.getElementById('brief-date').textContent = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+</script>
+</div>
+<style>
+  #gate-overlay {
+    position: fixed;
+    inset: 0;
+    background: #f6f4ef;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .gate-box {
+    background: #ffffff;
+    border: 1px solid rgba(0,0,0,.1);
+    border-top: 3px solid #8a6c2f;
+    border-radius: 6px;
+    padding: 48px 52px;
+    width: 380px;
+    box-shadow: 0 4px 24px rgba(0,0,0,.08);
+    text-align: center;
+  }
+
+  .gate-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #1a1612;
+    margin-bottom: 4px;
+    letter-spacing: -.02em;
+  }
+
+  .gate-sub {
+    font-family: 'DM Mono', monospace;
+    font-size: .6rem;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: #8a8680;
+    margin-bottom: 36px;
+  }
+
+  .gate-label {
+    font-family: 'DM Mono', monospace;
+    font-size: .62rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: #8a8680;
+    margin-bottom: 8px;
+    text-align: left;
+    display: block;
+  }
+
+  .gate-input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid rgba(0,0,0,.12);
+    border-radius: 4px;
+    font-family: 'DM Mono', monospace;
+    font-size: .85rem;
+    color: #1a1612;
+    background: #faf8f4;
+    outline: none;
+    letter-spacing: .08em;
+    transition: border-color .2s;
+    margin-bottom: 16px;
+  }
+
+  .gate-input:focus {
+    border-color: #8a6c2f;
+    background: #fff;
+  }
+
+  .gate-btn {
+    width: 100%;
+    padding: 13px;
+    background: #8a6c2f;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: .82rem;
+    font-weight: 600;
+    letter-spacing: .06em;
+    cursor: pointer;
+    transition: background .2s;
+  }
+
+  .gate-btn:hover { background: #7a5c22; }
+
+  .gate-error {
+    font-family: 'DM Mono', monospace;
+    font-size: .65rem;
+    color: #a33030;
+    margin-top: 10px;
+    display: none;
+    letter-spacing: .04em;
+  }
+
+  .gate-confidential {
+    font-family: 'DM Mono', monospace;
+    font-size: .58rem;
+    color: #b0ada8;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    margin-top: 28px;
+  }
+
+  #brief-content {
+    display: none;
+  }
+</style>
+
+<div id="gate-overlay">
+  <div class="gate-box">
+    <div class="gate-logo">Project Harvest</div>
+    <div class="gate-sub">Confidential Investment Brief</div>
+    <label class="gate-label">Access Password</label>
+    <input type="password" class="gate-input" id="gate-pw" placeholder="Enter password" onkeydown="if(event.key==='Enter') checkPW()" autofocus />
+    <button class="gate-btn" onclick="checkPW()">Access Brief →</button>
+    <div class="gate-error" id="gate-err">Incorrect password. Please try again.</div>
+    <div class="gate-confidential">Confidential · Not for distribution</div>
+  </div>
+</div>
+
+<script>
+  function checkPW() {
+    const pw = document.getElementById('gate-pw').value;
+    const hash = btoa(pw);
+    // Password: Harvest2026
+    if (hash === btoa('Harvest2026')) {
+      document.getElementById('gate-overlay').style.display = 'none';
+      document.getElementById('brief-content').style.display = 'block';
+      sessionStorage.setItem('ph_access', 'granted');
+    } else {
+      document.getElementById('gate-err').style.display = 'block';
+      document.getElementById('gate-pw').value = '';
+      document.getElementById('gate-pw').focus();
+    }
+  }
+
+  // Check if already authenticated this session
+  if (sessionStorage.getItem('ph_access') === 'granted') {
+    document.getElementById('gate-overlay').style.display = 'none';
+    document.getElementById('brief-content').style.display = 'block';
+  }
+</script>
+
+</body>
+</html>
